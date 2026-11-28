@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Meridiem Editor</title>
+  </head>
+  <body>
+    <main id="editor" aria-label="Document editor">
+      <p id="boot-status">Loading editor…</p>
+    </main>
+    <script>
+      (function () {
+        var report = function (type, value) {
+          var message = value && value.message ? value.message : String(value || "Unknown editor error");
+          var status = document.getElementById("boot-status");
+          if (status) status.textContent = "Editor failed to load. See the Xcode console for details.";
+          window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.meridiemEditor &&
+            window.webkit.messageHandlers.meridiemEditor.postMessage({
+              type: "fatalError",
+              payload: { type: type, message: message, stack: value && value.stack ? value.stack : undefined }
+            });
+        };
+        window.addEventListener("error", function (event) { report("error", event.error || event.message); });
+        window.addEventListener("unhandledrejection", function (event) { report("unhandledrejection", event.reason); });
+      })();
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

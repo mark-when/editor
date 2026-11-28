@@ -1,0 +1,125 @@
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #18181b;
+  --gutter: #71717a;
+  --syntax-recurrence: #c2410c;
+  --syntax-date: #78350f;
+  --syntax-muted: #71717a;
+  --syntax-section: #6b21a8;
+  --syntax-tag: #1e40af;
+  --syntax-list: #a16207;
+  --syntax-key: #b45309;
+  --syntax-value: #64748b;
+  --message-error: #dc2626;
+  --message-warning: #a16207;
+  --tooltip-background: #fafafa;
+  --tooltip-foreground: #71717a;
+  --tooltip-border: #d4d4d8;
+  --tooltip-selected-background: #dbeafe;
+  --tooltip-selected-foreground: #1d4ed8;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #18181b;
+  --foreground: #f4f4f5;
+  --gutter: #a1a1aa;
+  --syntax-recurrence: #fb923c;
+  --syntax-date: #f59e0b;
+  --syntax-muted: #a1a1aa;
+  --syntax-section: #c084fc;
+  --syntax-tag: #93c5fd;
+  --syntax-list: #fde047;
+  --syntax-key: #fbbf24;
+  --syntax-value: #94a3b8;
+  --message-error: #f87171;
+  --message-warning: #a1a1aa;
+  --tooltip-background: #3f3f46;
+  --tooltip-foreground: #a1a1aa;
+  --tooltip-border: #52525b;
+  --tooltip-selected-background: #1e3a8a;
+  --tooltip-selected-foreground: #bfdbfe;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #editor, .cm-editor { height: 100%; margin: 0; }
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font: -apple-system-body;
+}
+
+.cm-editor { background: var(--background); color: var(--foreground); outline: none; }
+.cm-scroller { background: var(--background); color: var(--foreground); overflow: auto; }
+.cm-content { background: var(--background); caret-color: #18181b; color: var(--foreground); padding: 16px; }
+.cm-editor .cm-cursor, .cm-editor .cm-dropCursor { border-left: 1.5px solid #18181b !important; }
+
+:root[data-theme="dark"] .cm-content { caret-color: #f4f4f5 !important; }
+:root[data-theme="dark"] .cm-editor .cm-cursor,
+:root[data-theme="dark"] .cm-editor .cm-dropCursor { border-left-color: #f4f4f5 !important; }
+.cm-gutters { background: var(--background); color: var(--gutter); border: 0; }
+.cm-activeLine, .cm-activeLineGutter { background: color-mix(in srgb, var(--foreground) 6%, transparent); }
+
+.cm-recurrence, .cm-recurrence *,
+.cm-daterange, .cm-daterange *,
+.cm-daterangeColon, .cm-daterangeColon *,
+.cm-comment, .cm-comment *,
+.cm-section, .cm-section *,
+.cm-tag, .cm-tag *,
+.cm-listItemIndicator, .cm-listItemIndicator *,
+.cm-frontMatterDelimiter, .cm-frontMatterDelimiter *,
+.cm-headerKey, .cm-headerKey *,
+.cm-headerKeyColon, .cm-headerKeyColon *,
+.cm-headerValue, .cm-headerValue *,
+.cm-propertyKey, .cm-propertyKey *,
+.cm-propertyKeyColon, .cm-propertyKeyColon *,
+.cm-propertyValue, .cm-propertyValue * { color: inherit !important; }
+
+.cm-recurrence { color: var(--syntax-recurrence) !important; }
+.cm-daterange { color: var(--syntax-date) !important; }
+.cm-daterangeColon, .cm-comment, .cm-frontMatterDelimiter, .cm-headerKeyColon, .cm-propertyKeyColon { color: var(--syntax-muted) !important; }
+.cm-section { color: var(--syntax-section) !important; }
+.cm-tag { color: var(--syntax-tag) !important; }
+.cm-listItemIndicator { color: var(--syntax-list) !important; }
+.cm-headerKey, .cm-propertyKey { color: var(--syntax-key) !important; }
+.cm-headerValue, .cm-propertyValue { color: var(--syntax-value) !important; }
+.cm-message-error { text-decoration: underline wavy var(--message-error) 1px; }
+.cm-message-warning { text-decoration: underline wavy var(--message-warning) 1px; }
+
+/* Match the web editor's completion popover while remaining independent of its Tailwind theme. */
+.cm-editor .cm-tooltip {
+  background: var(--tooltip-background) !important;
+  color: var(--tooltip-foreground) !important;
+  border: 1px solid var(--tooltip-border) !important;
+  border-radius: 0.375rem !important;
+  padding: 0 0.25rem !important;
+  box-shadow: 0 8px 18px rgb(0 0 0 / 18%) !important;
+}
+
+.cm-editor .cm-tooltip-autocomplete {
+  padding-block: 0.125rem !important;
+}
+
+.cm-editor .cm-tooltip-autocomplete > ul > li {
+  padding: 0.3rem 0.4rem;
+}
+
+.cm-editor .cm-tooltip-autocomplete > ul > li[aria-selected] {
+  background: var(--tooltip-selected-background) !important;
+  color: var(--tooltip-selected-foreground) !important;
+}
+
+.cm-editor .cm-completionInfo {
+  margin-left: 0.25rem;
+  color: var(--tooltip-foreground) !important;
+}
+
+.cm-editor .cm-completionIcon-date::after {
+  content: "\1F4C5";
+  font-size: 0.8em;
+}
+
+#boot-status { color: var(--foreground); padding: 16px; }
